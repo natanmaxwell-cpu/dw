@@ -1,0 +1,21 @@
+﻿# Front-end
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+
+# .NET
+bin/
+obj/
+.vs/
+*.user
+*.suo
+
+# Configurações locais e segredos
+appsettings.Development.json
+secrets.json
+
+# Sistema operacional
+.DS_Store
+Thumbs.db

@@ -1,0 +1,41 @@
+
+@model PortalTarefas.Web.Models.Tarefa
+
+@{
+    ViewData["Title"] = "Nova Tarefa";
+}
+
+<h1>Nova Tarefa</h1>
+
+<form asp-controller="Home" asp-action="Criar" method="post">
+
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label asp-for="Titulo" class="form-label"></label>
+        <input asp-for="Titulo" class="form-control" />
+        <span asp-validation-for="Titulo" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Prazo" class="form-label"></label>
+        <input asp-for="Prazo" type="date" class="form-control" />
+        <span asp-validation-for="Prazo" class="text-danger"></span>
+    </div>
+
+    <div class="form-check mb-3">
+        <input asp-for="Concluida" class="form-check-input" />
+        <label asp-for="Concluida" class="form-check-label">
+            Tarefa concluída
+        </label>
+    </div>
+
+    <button type="submit" class="btn btn-primary">
+        Cadastrar
+    </button>
+
+    <a asp-action="Index" class="btn btn-secondary">
+        Cancelar
+    </a>
+
+</form>

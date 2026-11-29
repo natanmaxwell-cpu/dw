@@ -1,0 +1,31 @@
+
+@model PortalTarefas.Web.ViewComponents.ResumoTarefas
+
+<div class="row mb-4">
+    <div class="col-md-4">
+        <div class="card text-center">
+            <div class="card-body">
+                <h5>Total de tarefas</h5>
+                <h2>@Model.Total</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card text-center">
+            <div class="card-body">
+                <h5>Concluídas</h5>
+                <h2>@Model.Concluidas</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card text-center">
+            <div class="card-body">
+                <h5>Pendentes</h5>
+                <h2>@Model.Pendentes</h2>
+            </div>
+        </div>
+    </div>
+</div>

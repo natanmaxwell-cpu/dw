@@ -1,0 +1,30 @@
+
+@model PortalTarefas.Web.Models.Tarefa
+
+@{
+    ViewData["Title"] = "Detalhes da Tarefa";
+}
+
+<h1>Detalhes da Tarefa</h1>
+
+<div class="card">
+    <div class="card-body">
+        <h5 class="card-title">@Model.Titulo</h5>
+
+        <p><strong>ID:</strong> @Model.Id</p>
+
+        <p>
+            <strong>Prazo:</strong>
+            @Model.Prazo.ToString("dd/MM/yyyy")
+        </p>
+
+        <p>
+            <strong>Status:</strong>
+            @(Model.Concluida ? "Concluída" : "Pendente")
+        </p>
+
+        <a asp-action="Index" class="btn btn-secondary">
+            Voltar
+        </a>
+    </div>
+</div>

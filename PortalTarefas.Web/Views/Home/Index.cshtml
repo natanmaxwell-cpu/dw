@@ -1,0 +1,47 @@
+
+@model IEnumerable<PortalTarefas.Web.Models.Tarefa>
+
+@{
+    ViewData["Title"] = "Lista de Tarefas";
+}
+
+<h1>Portal de Tarefas</h1>
+
+@await Component.InvokeAsync("ResumoTarefas")
+
+<p>
+    <a asp-controller="Home" asp-action="Criar" class="btn btn-primary">
+        Nova Tarefa
+    </a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Título</th>
+            <th>Prazo</th>
+            <th>Status</th>
+            <th>Ações</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var tarefa in Model)
+        {
+            <tr>
+                <td>@tarefa.Id</td>
+                <td>@tarefa.Titulo</td>
+                <td>@tarefa.Prazo.ToString("dd/MM/yyyy")</td>
+                <td>
+                    @(tarefa.Concluida ? "Concluída" : "Pendente")
+                </td>
+                <td>
+                    <a asp-action="Detalhes" asp-route-id="@tarefa.Id">
+                        Detalhes
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
